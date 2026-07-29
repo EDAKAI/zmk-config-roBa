@@ -10,6 +10,13 @@
     require-prior-idle-ms = <125>;
 };
 
+// lt(レイヤータップ)にも同チューニング: 高速ロール(poiu等)でIが
+// ホールド判定に化けて文字が抜けるのを防ぐ
+&lt {
+    quick-tap-ms = <175>;
+    require-prior-idle-ms = <125>;
+};
+
 &trackball {
     automouse-layer = <1>;
     scroll-layers = <5>;
@@ -86,41 +93,43 @@
             sensor-bindings = <&rot_alt_tab>;
         };
 
-        // L1: マウス(オートマウス着地層450ms) K長押し=ボールスクロール
+        // L1: マウス(オートマウス着地層450ms) K長押し=ボールスクロール / 回転=画面明るさ
 
         MOUSE {
             bindings = <
-&trans  &kp N7  &kp N8  &kp N9  &trans                      &trans     &msc SCRL_LEFT  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp PG_UP  &mkp MB1        &mo 5         &mkp MB2         &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &kp PG_DN  &msc SCRL_DOWN  &mkp MB3      &trans           &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                    &trans
+&trans  &kp N7  &kp N8  &kp N9  &trans                      &trans  &msc SCRL_LEFT  &msc SCRL_UP  &msc SCRL_RIGHT  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &none   &mkp MB1        &mo 5         &mkp MB2         &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &none   &msc SCRL_DOWN  &mkp MB3      &trans           &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                                                  &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
+            sensor-bindings = <&inc_dec_kp C_BRI_UP C_BRI_DN>;
         };
 
         // L2: ナビ+記号 = Keyball L2準拠(JIS対応) 矢印ESDF/Copy・Paste・Cut/右手記号/App/Esc
 
         NAV {
             bindings = <
-&kp TAB           &kp LEFT_PARENTHESIS  &kp UP_ARROW    &kp RIGHT_PARENTHESIS  &kp PG_UP                                 &kp JP_LPAR  &kp JP_MINUS  &kp JP_EQUAL  &kp JP_AT     &kp JP_LBKT
-&kp LEFT_BRACKET  &kp LEFT_ARROW        &kp DOWN_ARROW  &kp RIGHT_ARROW        &kp RIGHT_BRACKET  &trans      &trans     &kp END      &kp JP_UNDER  &kp JP_PLUS   &kp JP_COLON  &kp JP_SQT
-&trans            &kp LC(X)             &kp LC(C)       &kp LC(V)              &kp PG_DN          &mo 4       &kp JP_AT  &kp HOME     &kp JP_DQT    &trans        &trans        &kp SLASH
-&go_foward        &trans                &trans          &trans                 &trans             &trans      &trans     &kp K_APP                                              &kp ESCAPE
+&kp TAB                 &kp JP_LPAR     &kp UP_ARROW    &kp JP_RPAR      &kp PG_UP                                &kp JP_LPAR  &kp JP_MINUS  &kp JP_EQUAL  &kp JP_AT     &kp JP_LBKT
+&mt LEFT_SHIFT JP_LBKT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp JP_RBKT  &trans      &trans     &kp END      &kp JP_UNDER  &kp JP_PLUS   &kp JP_COLON  &kp JP_SQT
+&trans                  &none           &none           &none            &kp PG_DN    &mo 4       &kp JP_AT  &kp HOME     &kp JP_DQT    &trans        &trans        &kp SLASH
+&go_foward              &trans          &trans          &trans           &trans       &trans      &trans     &kp K_APP                                              &kp ESCAPE
             >;
 
             sensor-bindings = <&inc_dec_kp LC(PG_UP) LC(PG_DN)>;
         };
 
-        // L3: 右手テンキー + 左手に同位置ミラーのShift記号(JIS対応) +の下に*
+        // L3: 右手テンキー + 左手ミラー位置にJIS Shift+数字の記号(Keyball当時の実出力準拠) / 回転=音量
 
         NUM {
             bindings = <
-&trans  &kp JP_AMPS  &kp JP_ASTRK  &kp JP_LPAR   &trans                           &trans  &kp N7  &kp N8  &kp N9  &kp MINUS
-&trans  &kp JP_DLLR  &kp JP_PRCNT  &kp JP_CARET  &trans  &trans           &trans  &trans  &kp N4  &kp N5  &kp N6  &kp ENTER
-&trans  &kp JP_EXCL  &kp JP_AT     &kp JP_HASH   &trans  &kp JP_RPAR      &trans  &kp N0  &kp N1  &kp N2  &kp N3  &kp UNDERSCORE
-&trans  &kp LC(X)    &kp LC(C)     &kp LC(V)     &trans  &trans           &trans  &trans                          &close_tab
+&trans  &kp JP_SQT   &kp JP_LPAR   &kp JP_RPAR  &trans                           &trans  &kp N7  &kp N8  &kp N9  &kp MINUS
+&trans  &kp JP_DLLR  &kp JP_PRCNT  &kp JP_AMPS  &trans  &trans           &trans  &trans  &kp N4  &kp N5  &kp N6  &kp ENTER
+&trans  &kp JP_EXCL  &kp JP_DQT    &kp JP_HASH  &trans  &kp JP_RPAR      &trans  &kp N0  &kp N1  &kp N2  &kp N3  &kp JP_UNDER
+&trans  &kp LC(X)    &kp LC(C)     &kp LC(V)    &trans  &trans           &trans  &trans                          &close_tab
             >;
+
+            sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
         // L4: ファンクションキー (L2中に左中央下キーで一時アクセス)
