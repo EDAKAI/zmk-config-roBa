@@ -125,8 +125,8 @@
 
         NUM {
             bindings = <
-&trans  &kp JP_SQT   &kp JP_LPAR   &kp JP_RPAR  &trans                           &trans  &kp N7  &kp N8  &kp N9  &kp MINUS
-&trans  &kp JP_DLLR  &kp JP_PRCNT  &kp JP_AMPS  &trans  &trans           &trans  &trans  &kp N4  &kp N5  &kp N6  &kp ENTER
+&trans  &kp JP_SQT   &kp JP_LPAR   &kp JP_RPAR  &trans                           &kp F7  &kp N7  &kp N8  &kp N9  &kp MINUS
+&trans  &kp JP_DLLR  &kp JP_PRCNT  &kp JP_AMPS  &trans  &trans           &trans  &kp F8  &kp N4  &kp N5  &kp N6  &kp ENTER
 &trans  &kp JP_EXCL  &kp JP_DQT    &kp JP_HASH  &trans  &kp JP_RPAR      &trans  &kp N0  &kp N1  &kp N2  &kp N3  &kp JP_UNDER
 &trans  &none        &none         &none        &trans  &trans           &trans  &trans                          &close_tab
             >;
