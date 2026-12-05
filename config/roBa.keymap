@@ -77,17 +77,16 @@
     keymap {
         compatible = "zmk,keymap";
 
-        // L0: Keyball44準拠ベース v3
-        // Shift=左下角+Z長押し / Ctrl=A長押し / Tab=左中央下キー / エンコーダ押込(左中央上)=設定層トグル
-        // IME=右親指内側(半角/全角) / BS=右小指 / /=右親指最外(長押しでL1マウス)
-        // J長押し=右Shift(大文字A用・逆手Shift) / 右小指下段=/(JISの？・用)
+        // L0 v17: 文字キーの長押し機能(ホームロウmod)を全廃=高速タイピングの誤爆対策
+        // Ctrl=左下角 / Shift=左親指内側 / Del=右内側上 / -=右内側下 / 右下=無効(＿との誤爆対策)
+        // IME=右親指内側(半角/全角) / BS=右小指
 
         default_layer {
             bindings = <
-&kp Q             &kp W         &kp E         &kp R  &kp T                                  &kp Y  &kp U              &lt 5 I    &kp O    &kp P
-&mt LEFT_SHIFT A  &kp S         &kp D         &kp F  &kp G      &tog 6       &kp MINUS      &kp H  &mt RIGHT_SHIFT J  &kp K      &kp L    &kp BACKSPACE
-&mt LCTRL Z       &kp X         &kp C         &kp V  &kp B      &kp TAB      &kp JP_GRAVE   &kp N  &kp M              &kp COMMA  &kp DOT  &kp SLASH
-&go_back          &kp LEFT_WIN  &kp LEFT_ALT  &mo 2  &kp SPACE  &kp DEL      &kp JP_ZENHAN  &mo 3                                         &lt 1 SLASH
+&kp Q             &kp W         &kp E         &kp R  &kp T                                  &kp Y  &kp U              &kp I      &kp O    &kp P
+&kp A             &kp S         &kp D         &kp F  &kp G      &tog 6       &kp DEL        &kp H  &kp J              &kp K      &kp L    &kp BACKSPACE
+&kp Z             &kp X         &kp C         &kp V  &kp B      &kp TAB      &kp MINUS      &kp N  &kp M              &kp COMMA  &kp DOT  &kp SLASH
+&kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &mo 2  &kp SPACE  &kp LSHIFT   &kp JP_ZENHAN  &mo 3                                         &none
             >;
 
             sensor-bindings = <&rot_alt_tab>;
@@ -112,7 +111,7 @@
 
         NAV {
             bindings = <
-&kp TAB                 &kp JP_LPAR     &kp UP_ARROW    &kp JP_RPAR      &kp PG_UP                                 &kp JP_LPAR  &kp JP_MINUS  &kp JP_CARET  &kp JP_AT     &kp JP_LBKT
+&kp TAB                 &close_tab      &kp UP_ARROW    &kp JP_RPAR      &kp PG_UP                                 &kp JP_LPAR  &kp JP_MINUS  &kp JP_CARET  &kp JP_AT     &kp JP_LBKT
 &mt LEFT_SHIFT JP_LBKT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp JP_RBKT  &trans      &trans      &kp END      &kp JP_BSLH   &kp JP_SEMI   &kp JP_COLON  &kp JP_SQT
 &trans                  &none           &none           &none            &kp PG_DN    &mo 4       &kp JP_YEN  &kp HOME     &kp JP_DQT    &trans        &trans        &kp SLASH
 &go_foward              &trans          &trans          &trans           &trans       &trans      &trans     &kp K_APP                                              &kp ESCAPE
@@ -128,7 +127,7 @@
 &trans  &kp JP_SQT   &kp JP_LPAR   &kp JP_RPAR  &trans                           &kp F7  &kp N7  &kp N8  &kp N9  &kp MINUS
 &trans  &kp JP_DLLR  &kp JP_PRCNT  &kp JP_AMPS  &trans  &trans           &trans  &kp F8  &kp N4  &kp N5  &kp N6  &kp ENTER
 &trans  &kp JP_EXCL  &kp JP_DQT    &kp JP_HASH  &trans  &kp JP_RPAR      &trans  &kp N0  &kp N1  &kp N2  &kp N3  &kp JP_UNDER
-&trans  &none        &none         &none        &trans  &trans           &trans  &trans                          &close_tab
+&trans  &none        &none         &none        &trans  &trans           &trans  &trans                          &none
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN>;
