@@ -111,7 +111,7 @@
 
         NAV {
             bindings = <
-&kp TAB                 &close_tab      &kp UP_ARROW    &kp JP_RPAR      &kp PG_UP                                 &kp JP_LPAR  &kp JP_MINUS  &kp JP_CARET  &kp JP_AT     &kp JP_LBKT
+&kp TAB                 &kp JP_LPAR     &kp UP_ARROW    &kp JP_RPAR      &kp PG_UP                                 &kp JP_LPAR  &kp JP_MINUS  &kp JP_CARET  &kp JP_AT     &kp JP_LBKT
 &mt LEFT_SHIFT JP_LBKT  &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp JP_RBKT  &trans      &trans      &kp END      &kp JP_BSLH   &kp JP_SEMI   &kp JP_COLON  &kp JP_SQT
 &trans                  &none           &none           &none            &kp PG_DN    &mo 4       &kp JP_YEN  &kp HOME     &kp JP_DQT    &trans        &trans        &kp SLASH
 &go_foward              &trans          &trans          &trans           &trans       &trans      &trans     &kp K_APP                                              &kp ESCAPE
